@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { 
   Sliders, 
   FileText, 
@@ -14,13 +14,19 @@ import {
   Eye, 
   CheckCircle, 
   AlertCircle,
-  ExternalLink
+  ExternalLink,
+  ShieldAlert,
+  LogIn
 } from 'lucide-react';
 import { AdminStorage } from '@/lib/adminStorage';
 import { SiteConfig } from '@/lib/adminTypes';
+import { AuthService, AuthSession } from '@/lib/auth';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [session, setSession] = useState<AuthSession | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [hasUnsaved, setHasUnsaved] = useState(false);
   const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
   const [publishNote, setPublishNote] = useState('');
@@ -33,6 +39,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   useEffect(() => {
+    const s = AuthService.getSession();
+    setSession(s);
+    setIsLoading(false);
     checkStatus();
     const interval = setInterval(checkStatus, 1500);
     return () => clearInterval(interval);
@@ -45,6 +54,52 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     setHasUnsaved(false);
     alert('홈페이지에 변경사항이 성공적으로 게시되었습니다!');
   };
+
+  const handleLogout = () => {
+    AuthService.logout();
+    router.push('/login');
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400">
+        관리자 권한 확인 중...
+      </div>
+    );
+  }
+
+  // Admin Security Guard: Only super_admin / admin role can access CMS
+  if (!session || session.role !== 'admin') {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-4 border border-red-500/20">
+            <ShieldAlert className="w-6 h-6" />
+          </div>
+          <h2 className="text-xl font-bold text-white">관리자 권한 필요 (Access Denied)</h2>
+          <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+            이 화면은 홈페이지 콘텐츠 및 테마를 관리하는 최고 관리자 전용 제어 콘솔입니다. 관리자 계정으로 로그인해주세요.
+          </p>
+
+          <div className="mt-6 flex flex-col gap-2">
+            <Link
+              href="/login"
+              className="w-full py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-xs hover:bg-teal-400 transition flex items-center justify-center gap-1.5"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>관리자 계정으로 로그인</span>
+            </Link>
+            <Link
+              href="/"
+              className="w-full py-2.5 rounded-xl border border-slate-800 text-slate-400 font-bold text-xs hover:bg-slate-800 transition"
+            >
+              <span>공개 포트폴리오 메인으로</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const navItems = [
     { href: '/admin', label: '관리자 홈', icon: Sliders },
@@ -121,10 +176,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
 
           <div className="p-4 border-t border-slate-800 space-y-2">
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-              <div className="text-slate-400 text-[10px]">접속 중인 관리자</div>
-              <div className="font-bold text-white mt-0.5">백종현 디렉터 (최고 관리자)</div>
-              <div className="text-slate-500 text-[10px] truncate">bhjbjh1@pusan.ac.kr</div>
+            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs flex items-center justify-between">
+              <div>
+                <div className="text-slate-400 text-[10px]">인증된 관리자</div>
+                <div className="font-bold text-white mt-0.5">{session.name}</div>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="text-[10px] text-slate-500 hover:text-red-400"
+              >
+                로그아웃
+              </button>
             </div>
 
             <Link
@@ -229,17 +291,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   <p className="mt-4 text-slate-600 max-w-xl mx-auto text-sm">
                     {draftConfig.sections.hero.subtitle}
                   </p>
-                  <div className="mt-8 flex justify-center gap-4">
-                    <span
-                      style={{ backgroundColor: draftConfig.theme.primaryColor }}
-                      className="px-6 py-2.5 rounded-xl text-white font-bold text-xs shadow-md"
-                    >
-                      {draftConfig.sections.hero.ctaPrimaryText}
-                    </span>
-                    <span className="px-6 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs bg-white">
-                      {draftConfig.sections.hero.ctaSecondaryText}
-                    </span>
-                  </div>
                 </div>
               )}
             </div>

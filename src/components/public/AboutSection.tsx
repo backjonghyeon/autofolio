@@ -95,7 +95,7 @@ export default function AboutSection({ profile }: { profile: UserProfile }) {
               <div className="flex flex-wrap gap-2">
                 {profile.interestCategories.map((cat, i) => (
                   <span key={i} className="px-3.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">
-                    # {cat}
+                    # {cat.name}
                   </span>
                 ))}
               </div>

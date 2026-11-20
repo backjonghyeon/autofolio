@@ -6,20 +6,20 @@ import OpportunityCard from '@/components/dashboard/OpportunityCard';
 import { StorageService } from '@/lib/storage';
 import { OpportunityItem, CategoryType } from '@/lib/types';
 import { initialOpportunities } from '@/data/mockData';
-import { Search } from 'lucide-react';
+import { Search, CheckCircle2 } from 'lucide-react';
 
 const FILTER_TABS: { id: CategoryType; label: string }[] = [
   { id: 'all', label: '전체 보기' },
   { id: 'contests', label: '캐릭터·애니 공모전' },
   { id: 'jobs', label: '스튜디오 채용' },
-  { id: 'projects', label: '모션·SW 외주 프로젝트' },
-  { id: 'events', label: '영화제·행사' },
+  { id: 'events', label: '영화제·지원사업' },
 ];
 
 export default function RecommendationsPage() {
   const [items, setItems] = useState<OpportunityItem[]>(initialOpportunities);
   const [activeTab, setActiveTab] = useState<CategoryType>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeOnly, setActiveOnly] = useState(true);
 
   const loadData = () => {
     setItems(StorageService.getOpportunities());
@@ -39,12 +39,13 @@ export default function RecommendationsPage() {
     const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           item.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           item.host.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesTab && matchesSearch;
+    const matchesActive = activeOnly ? item.status === 'active' : true;
+    return matchesTab && matchesSearch && matchesActive;
   });
 
   return (
     <div>
-      <DashboardHeader title="AI 추천 정보 피드" onScoutTriggered={loadData} />
+      <DashboardHeader title="AI 추천 정보 피드 (원문·마감일 검증)" onScoutTriggered={loadData} />
 
       <main className="p-6 max-w-7xl mx-auto space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -64,15 +65,27 @@ export default function RecommendationsPage() {
             ))}
           </div>
 
-          <div className="relative w-full md:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="공고명, 기관, 키워드 검색..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
+          <div className="flex items-center gap-3">
+            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={activeOnly}
+                onChange={e => setActiveOnly(e.target.checked)}
+                className="rounded accent-teal-600"
+              />
+              <span>모집 진행 중인 공고만 표시</span>
+            </label>
+
+            <div className="relative w-48 sm:w-64">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="공고명, 기관 검색..."
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
           </div>
         </div>
 
@@ -88,7 +101,7 @@ export default function RecommendationsPage() {
           </div>
         ) : (
           <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center text-slate-500 text-xs">
-            조건에 일치하는 추천 정보가 없습니다.
+            조건에 일치하는 유효 추천 정보가 없습니다.
           </div>
         )}
       </main>

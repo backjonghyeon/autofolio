@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, Menu, X, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Sparkles, Menu, X, ArrowUpRight, ShieldCheck, LogIn, User } from 'lucide-react';
 import { MenuItemConfig } from '@/lib/adminTypes';
+import { AuthService, AuthSession } from '@/lib/auth';
 
 interface Props {
   menus?: MenuItemConfig[];
@@ -11,6 +12,11 @@ interface Props {
 
 export default function Navbar({ menus }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [session, setSession] = useState<AuthSession | null>(null);
+
+  useEffect(() => {
+    setSession(AuthService.getSession());
+  }, []);
 
   const displayMenus = menus && menus.length > 0
     ? menus.filter(m => m.enabled)
@@ -27,7 +33,7 @@ export default function Navbar({ menus }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-sm shadow-teal-500/20 group-hover:bg-teal-700 transition">
+            <div className="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-xs shadow-teal-500/20 group-hover:bg-teal-700 transition">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
@@ -53,21 +59,36 @@ export default function Navbar({ menus }: Props) {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Link
-              href="/admin"
-              className="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold hover:bg-slate-50 transition flex items-center gap-1.5"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
-              <span>관리자 CMS</span>
-            </Link>
+            {session ? (
+              <>
+                {session.role === 'admin' && (
+                  <Link
+                    href="/admin"
+                    className="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50 transition flex items-center gap-1.5"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
+                    <span>관리자 CMS</span>
+                  </Link>
+                )}
 
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 text-white text-xs sm:text-sm font-bold hover:bg-teal-700 shadow-sm shadow-teal-600/20 transition group"
-            >
-              <span>AI 커리어 대시보드</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 text-white text-xs sm:text-sm font-bold hover:bg-teal-700 shadow-xs shadow-teal-600/20 transition group"
+                >
+                  <User className="w-3.5 h-3.5" />
+                  <span>내 AI 대시보드</span>
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </Link>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 transition"
+              >
+                <LogIn className="w-3.5 h-3.5 text-teal-400" />
+                <span>로그인 / 대시보드 접속</span>
+              </Link>
+            )}
           </div>
 
           <button
@@ -92,22 +113,38 @@ export default function Navbar({ menus }: Props) {
             </Link>
           ))}
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="w-full flex justify-center items-center gap-2 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>관리자 CMS 열기</span>
-            </Link>
-            <Link
-              href="/dashboard"
-              onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm"
-            >
-              <span>AI 커리어 대시보드 열기</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            {session ? (
+              <>
+                {session.role === 'admin' && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileOpen(false)}
+                    className="w-full flex justify-center items-center gap-2 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>관리자 CMS 열기</span>
+                  </Link>
+                )}
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm"
+                >
+                  <User className="w-4 h-4" />
+                  <span>내 AI 대시보드 열기</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                className="w-full inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs shadow-sm"
+              >
+                <LogIn className="w-4 h-4 text-teal-400" />
+                <span>로그인 / 대시보드 접속</span>
+              </Link>
+            )}
           </div>
         </div>
       )}

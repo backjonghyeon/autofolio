@@ -1,6 +1,10 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SectionContentConfig, ThemeConfig } from '@/lib/adminTypes';
+import { StorageService } from '@/lib/storage';
 
 interface Props {
   content?: SectionContentConfig['hero'];
@@ -8,6 +12,17 @@ interface Props {
 }
 
 export default function Hero({ content, theme }: Props) {
+  const [stats, setStats] = useState({
+    projectCount: 3,
+    activeOpportunityCount: 4,
+    averageMatchScore: 96.5,
+    emailSentCount: 1
+  });
+
+  useEffect(() => {
+    setStats(StorageService.getLiveStatistics());
+  }, []);
+
   const badge = content?.badge || '부산대학교 애니메이션 & AI융합교육원 SW 디자인 조교 백종현';
   const title = content?.title || '작업물을 보여주는 포트폴리오에서,';
   const highlight = content?.highlightText || '새로운 기회를 능동적으로 탐색하는';
@@ -50,22 +65,30 @@ export default function Hero({ content, theme }: Props) {
           </Link>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <div className="text-2xl sm:text-3xl font-black text-slate-900">18+</div>
-            <div className="text-xs text-slate-500 mt-1 font-medium">창작 프로젝트 전시</div>
+        {/* Real Live Synced Stats */}
+        <div className="mt-16 max-w-4xl mx-auto">
+          <div className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-teal-700 mb-3">
+            <CheckCircle2 className="w-3.5 h-3.5 text-teal-600" />
+            <span>실시간 데이터베이스 집계 연동 (Live Data Verified)</span>
           </div>
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <div className="text-2xl sm:text-3xl font-black text-teal-600">120+</div>
-            <div className="text-xs text-slate-500 mt-1 font-medium">AI 수집 채용·공모전</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <div className="text-2xl sm:text-3xl font-black text-slate-900">97.4%</div>
-            <div className="text-xs text-slate-500 mt-1 font-medium">평균 역량 매칭 적합도</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <div className="text-2xl sm:text-3xl font-black text-teal-600">주 1회</div>
-            <div className="text-xs text-slate-500 mt-1 font-medium">맞춤형 이메일 자동 리포트</div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="text-2xl sm:text-3xl font-black text-slate-900">{stats.projectCount}개</div>
+              <div className="text-xs text-slate-500 mt-1 font-medium">등록 창작 프로젝트</div>
+            </div>
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="text-2xl sm:text-3xl font-black text-teal-600">{stats.activeOpportunityCount}건</div>
+              <div className="text-xs text-slate-500 mt-1 font-medium">검증 유효 공모전·채용</div>
+            </div>
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="text-2xl sm:text-3xl font-black text-slate-900">{stats.averageMatchScore}%</div>
+              <div className="text-xs text-slate-500 mt-1 font-medium">평균 역량 매칭 적합도</div>
+            </div>
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="text-2xl sm:text-3xl font-black text-teal-600">{stats.emailSentCount}회</div>
+              <div className="text-xs text-slate-500 mt-1 font-medium">정기 리포트 발송 이력</div>
+            </div>
           </div>
         </div>
       </div>

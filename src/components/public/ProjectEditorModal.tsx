@@ -19,15 +19,18 @@ export default function ProjectEditorModal({ initialData, onClose, onSave, onDel
       category: 'character',
       categoryLabel: '캐릭터 디자인',
       period: '2024.10 - 2024.11',
+      teamSize: '개인 단독 프로젝트 (100%)',
       role: '원화 드로잉 및 모션 연출',
       tools: ['클립스튜디오', 'Photoshop'],
       thumbnail: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80',
       galleryImages: [],
       summary: '',
       process: {
+        background: '',
         planning: '',
         design: '',
         production: '',
+        troubleshooting: '',
         outcome: ''
       }
     }
