@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
+    @apply bg-white text-slate-900 antialiased selection:bg-[#E6F0FA] selection:text-[#002F6C];
   }
 }
 
@@ -13,7 +13,7 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;

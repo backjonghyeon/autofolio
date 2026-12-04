@@ -56,8 +56,8 @@ export default function RecommendationsPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
                   activeTab === tab.id
-                    ? 'bg-teal-600 text-white shadow-xs'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    ? 'bg-[#005BAC] text-white shadow-xs'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-[#F4F8FD]'
                 }`}
               >
                 {tab.label}
@@ -66,12 +66,12 @@ export default function RecommendationsPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+            <label className="flex items-center gap-1.5 text-xs font-bold text-[#002F6C] cursor-pointer">
               <input
                 type="checkbox"
                 checked={activeOnly}
                 onChange={e => setActiveOnly(e.target.checked)}
-                className="rounded accent-teal-600"
+                className="rounded accent-[#005BAC]"
               />
               <span>모집 진행 중인 공고만 표시</span>
             </label>
@@ -83,7 +83,7 @@ export default function RecommendationsPage() {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="공고명, 기관 검색..."
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#005BAC]"
               />
             </div>
           </div>

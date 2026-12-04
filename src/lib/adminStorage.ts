@@ -3,12 +3,12 @@
 import { SiteConfig, AuditLogItem, VersionSnapshot } from './adminTypes';
 
 export const initialSiteConfig: SiteConfig = {
-  version: 1,
-  lastPublishedAt: '2024-11-20 15:00',
+  version: 2,
+  lastPublishedAt: '2026-12-04 14:30',
   lastPublishedBy: '백종현 (bhjbjh1@pusan.ac.kr)',
   theme: {
-    primaryColor: '#0d9488',
-    primaryName: 'Teal (TealHQ 시그니처)',
+    primaryColor: '#005BAC',
+    primaryName: 'PNU Blue (부산대학교 시그니처)',
     fontFamily: 'Inter',
     borderRadius: 'rounded-2xl',
     headerStyle: 'blur'
@@ -16,16 +16,16 @@ export const initialSiteConfig: SiteConfig = {
   sections: {
     hero: {
       enabled: true,
-      badge: '캐릭터 디자이너 & AI 비주얼 디렉터 백종현 포트폴리오',
+      badge: '부산대학교 애니메이션 전공 · 캐릭터 디자이너 & AI 비주얼 디렉터 백종현',
       title: '작업물을 보여주는 포트폴리오에서,',
       highlightText: '새로운 기회를 능동적으로 탐색하는',
-      subtitle: '부산대학교 애니메이션 전공 및 AI융합교육원 SW 디자인 조교의 역량을 바탕으로, AI 에이전트가 캐릭터 공모전, 모션 그래픽 채용 및 프로젝트 기회를 24시간 능동적으로 탐색합니다.',
+      subtitle: '부산대학교 애니메이션 전공 역량과 2D·AI 비주얼 제작 경험을 바탕으로, AI 에이전트가 캐릭터 공모전, 모션 그래픽 채용 및 프로젝트 기회를 24시간 능동적으로 탐색합니다.',
       ctaPrimaryText: '내 AI 대시보드 바로가기',
       ctaSecondaryText: '작업물 둘러보기',
       stats: [
         { label: '창작 프로젝트 전시', value: '18+' },
         { label: 'AI 수집 기회 및 공모전', value: '120+' },
-        { label: '평균 역량 매칭 적합도', value: '97.4%' },
+        { label: '평균 역량 매칭 적합도', value: '95.0%' },
         { label: '주간 맞춤형 리포트', value: '매주 발송' }
       ]
     },
@@ -73,11 +73,11 @@ export const initialSiteConfig: SiteConfig = {
 };
 
 const STORAGE_KEYS = {
-  PUBLISHED_CONFIG: 'autofolio_config_published_v1',
-  DRAFT_CONFIG: 'autofolio_config_draft_v1',
-  VERSIONS: 'autofolio_config_versions_v1',
-  AUDIT_LOGS: 'autofolio_audit_logs_v1',
-  ADMIN_SESSION: 'autofolio_admin_session_v1'
+  PUBLISHED_CONFIG: 'autofolio_config_published_v2',
+  DRAFT_CONFIG: 'autofolio_config_draft_v2',
+  VERSIONS: 'autofolio_config_versions_v2',
+  AUDIT_LOGS: 'autofolio_audit_logs_v2',
+  ADMIN_SESSION: 'autofolio_admin_session_v2'
 };
 
 export const AdminStorage = {
@@ -160,8 +160,8 @@ export const AdminStorage = {
         id: 'log-1',
         action: '시스템 초기화',
         actor: '백종현 (관리자)',
-        details: 'AUTO FOLIO 백종현 디렉터 에디션 초기 설정 완료',
-        timestamp: '2024-11-20 15:00'
+        details: 'AUTO FOLIO 부산대학교(PNU) 에디션 초기 설정 완료',
+        timestamp: '2026-12-04 14:30'
       }
     ];
   },

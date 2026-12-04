@@ -9,7 +9,7 @@ export default function AutomationPage() {
       <main className="p-6 max-w-4xl mx-auto space-y-6">
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-xl bg-[#005BAC] text-white flex items-center justify-center font-bold">
               <Workflow className="w-5 h-5" />
             </div>
             <div>
@@ -21,8 +21,8 @@ export default function AutomationPage() {
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
             <div>
               <span className="font-bold text-slate-700">웹훅 수신 엔드포인트 (Webhook URL)</span>
-              <div className="mt-1 p-2 bg-white rounded border border-slate-200 font-mono text-teal-700 select-all">
-                https://your-domain.vercel.app/api/webhooks/n8n
+              <div className="mt-1 p-2 bg-white rounded border border-slate-200 font-mono text-[#005BAC] select-all">
+                https://autofolio-one.vercel.app/api/webhooks/n8n
               </div>
             </div>
             <div>
@@ -45,8 +45,8 @@ export default function AutomationPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-bold text-teal-700 bg-teal-50 px-3 py-2 rounded-xl border border-teal-200">
-            <CheckCircle2 className="w-4 h-4 text-teal-600" />
+          <div className="flex items-center gap-2 text-xs font-bold text-[#006B44] bg-[#ECFDF5] px-3 py-2 rounded-xl border border-[#A7E3C9]">
+            <CheckCircle2 className="w-4 h-4 text-[#008E5B]" />
             <span>로컬 스토리지 자동 백업 및 클라우드 실시간 동기화 모드가 정상 활성화되어 있습니다.</span>
           </div>
         </div>

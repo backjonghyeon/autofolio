@@ -65,12 +65,12 @@ export default function ReportsPage() {
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-teal-600">Email Delivery & Anti-Duplicate</span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+              <span className="text-xs font-bold text-[#005BAC]">Email Delivery &amp; Anti-Duplicate</span>
+              <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#008E5B] text-[10px] font-bold border border-[#A7E3C9]">
                 중복 발송 방지 활성
               </span>
             </div>
-            <h2 className="text-xl font-bold text-slate-900 mt-1">정기 이메일 리포트 발송 관리</h2>
+            <h2 className="text-xl font-bold text-[#002F6C] mt-1">정기 이메일 리포트 발송 관리</h2>
             <p className="text-xs text-slate-500 mt-1">
               백종현 디렉터님의 수신 이메일(bhjbjh1@pusan.ac.kr)로 검증된 유효 기회만 발송됩니다.
             </p>
@@ -88,7 +88,7 @@ export default function ReportsPage() {
             <button
               onClick={handleTestSend}
               disabled={isSending}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 shadow-sm transition disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#005BAC] text-white text-xs font-bold hover:bg-[#002F6C] shadow-sm transition disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{isSending ? '검증 후 발송 중...' : '지금 즉시 테스트 발송'}</span>
@@ -155,9 +155,9 @@ export default function ReportsPage() {
             </div>
 
             <div className="p-6 bg-slate-50 rounded-xl my-4 space-y-4 text-xs font-sans">
-              <div className="bg-teal-700 text-white p-5 rounded-xl text-center">
+              <div className="bg-[#002F6C] text-white p-5 rounded-xl text-center">
                 <h4 className="font-black text-lg">AUTO FOLIO 주간 커리어 리포트</h4>
-                <p className="text-teal-200 text-xs mt-1">백종현 디렉터님을 위한 맞춤형 기회 스카우팅</p>
+                <p className="text-[#93C5FD] text-xs mt-1">백종현 디렉터님을 위한 맞춤형 기회 스카우팅</p>
               </div>
 
               <div className="space-y-3">

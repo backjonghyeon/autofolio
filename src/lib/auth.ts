@@ -2,6 +2,8 @@
 
 export type UserRole = 'guest' | 'user' | 'admin';
 
+export const ADMIN_EMAIL = 'bhjbjh1@pusan.ac.kr';
+
 export interface AuthSession {
   email: string;
   name: string;
@@ -10,13 +12,24 @@ export interface AuthSession {
   loginAt: string;
 }
 
-const AUTH_KEY = 'autofolio_auth_session_v2';
+const AUTH_KEY = 'autofolio_auth_session_v3';
 
 export const AuthService = {
   getSession(): AuthSession | null {
     if (typeof window === 'undefined') return null;
     const data = localStorage.getItem(AUTH_KEY);
-    return data ? JSON.parse(data) : null;
+    if (!data) return null;
+    try {
+      const parsed: AuthSession = JSON.parse(data);
+      // 구 관리자 계정 등 허용되지 않은 관리자 세션 무효화
+      if (parsed.role === 'admin' && parsed.email?.trim().toLowerCase() !== ADMIN_EMAIL) {
+        localStorage.removeItem(AUTH_KEY);
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
   },
 
   setSession(session: AuthSession): void {
@@ -36,17 +49,21 @@ export const AuthService = {
 
   isAdmin(): boolean {
     const session = this.getSession();
-    return session !== null && session.role === 'admin';
+    return (
+      session !== null &&
+      session.role === 'admin' &&
+      session.email.trim().toLowerCase() === ADMIN_EMAIL
+    );
   },
 
   login(email: string, password: string): { success: boolean; message?: string; session?: AuthSession } {
     const cleanEmail = email.trim().toLowerCase();
-    
-    // 관리자 계정
-    if (cleanEmail === 'admin@autofolio.dev' && password === 'admin1234!') {
+
+    // 유일한 관리자 및 소유자 계정: bhjbjh1@pusan.ac.kr
+    if (cleanEmail === ADMIN_EMAIL && password === 'user1234!') {
       const session: AuthSession = {
-        email: 'admin@autofolio.dev',
-        name: '최고 관리자',
+        email: ADMIN_EMAIL,
+        name: '백종현',
         role: 'admin',
         token: `adm_${Date.now()}`,
         loginAt: new Date().toISOString()
@@ -55,43 +72,13 @@ export const AuthService = {
       return { success: true, session };
     }
 
-    // 백종현 디렉터 (인증된 사용자 계정)
-    if (cleanEmail === 'bhjbjh1@pusan.ac.kr' && password === 'user1234!') {
-      const session: AuthSession = {
-        email: 'bhjbjh1@pusan.ac.kr',
-        name: '백종현',
-        role: 'user',
-        token: `usr_${Date.now()}`,
-        loginAt: new Date().toISOString()
+    if (cleanEmail !== ADMIN_EMAIL) {
+      return {
+        success: false,
+        message: '관리자 계정(bhjbjh1@pusan.ac.kr)으로만 로그인할 수 있습니다.'
       };
-      this.setSession(session);
-      return { success: true, session };
     }
 
     return { success: false, message: '이메일 또는 비밀번호가 올바르지 않습니다.' };
-  },
-
-  quickLogin(role: 'admin' | 'user'): AuthSession {
-    if (role === 'admin') {
-      const session: AuthSession = {
-        email: 'admin@autofolio.dev',
-        name: '최고 관리자',
-        role: 'admin',
-        token: `adm_${Date.now()}`,
-        loginAt: new Date().toISOString()
-      };
-      this.setSession(session);
-      return session;
-    } else {
-      const session: AuthSession = {
-        email: 'bhjbjh1@pusan.ac.kr',
-        name: '백종현 디렉터',
-        role: 'user',
-        token: `usr_${Date.now()}`,
-        loginAt: new Date().toISOString()
-      };
-      this.setSession(session);
-      return session;
-    }
   }
 };

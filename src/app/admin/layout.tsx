@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { AdminStorage } from '@/lib/adminStorage';
 import { SiteConfig } from '@/lib/adminTypes';
-import { AuthService, AuthSession } from '@/lib/auth';
+import { AuthService, AuthSession, ADMIN_EMAIL } from '@/lib/auth';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -68,30 +68,30 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  // Admin Security Guard: Only super_admin / admin role can access CMS
-  if (!session || session.role !== 'admin') {
+  // Admin Security Guard: Only bhjbjh1@pusan.ac.kr admin account can access CMS
+  if (!session || session.role !== 'admin' || session.email.trim().toLowerCase() !== ADMIN_EMAIL) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-4 border border-red-500/20">
+      <div className="min-h-screen bg-[#F5F8FC] flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mx-auto mb-4 border border-red-200">
             <ShieldAlert className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-bold text-white">관리자 권한 필요 (Access Denied)</h2>
-          <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-            이 화면은 홈페이지 콘텐츠 및 테마를 관리하는 최고 관리자 전용 제어 콘솔입니다. 관리자 계정으로 로그인해주세요.
+          <h2 className="text-xl font-bold text-[#002F6C]">관리자 권한 필요 (Access Denied)</h2>
+          <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+            이 화면은 홈페이지 콘텐츠 및 테마를 관리하는 최고 관리자 전용 제어 콘솔입니다. 오직 <strong>{ADMIN_EMAIL}</strong> 관리자 계정으로 로그인해야 접근할 수 있습니다.
           </p>
 
           <div className="mt-6 flex flex-col gap-2">
             <Link
               href="/login"
-              className="w-full py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-xs hover:bg-teal-400 transition flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl bg-[#005BAC] text-white font-bold text-xs hover:bg-[#002F6C] transition flex items-center justify-center gap-1.5"
             >
               <LogIn className="w-4 h-4" />
               <span>관리자 계정으로 로그인</span>
             </Link>
             <Link
               href="/"
-              className="w-full py-2.5 rounded-xl border border-slate-800 text-slate-400 font-bold text-xs hover:bg-slate-800 transition"
+              className="w-full py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition"
             >
               <span>공개 포트폴리오 메인으로</span>
             </Link>

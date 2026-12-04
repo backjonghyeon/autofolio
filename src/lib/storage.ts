@@ -4,13 +4,25 @@ import { UserProfile, ProjectItem, OpportunityItem, EmailReportLog, ScoutActivit
 import { initialProfile, initialProjects, initialOpportunities, initialEmailLogs, initialScoutLogs } from '@/data/mockData';
 
 const KEYS = {
-  PROFILE: 'autofolio_profile_v2',
-  PROJECTS: 'autofolio_projects_v2',
-  OPPORTUNITIES: 'autofolio_opportunities_v2',
-  EMAIL_LOGS: 'autofolio_email_logs_v2',
-  SCOUT_LOGS: 'autofolio_scout_logs_v2',
-  LAST_SCOUTED: 'autofolio_last_scouted_v2'
+  PROFILE: 'autofolio_profile_v3',
+  PROJECTS: 'autofolio_projects_v3',
+  OPPORTUNITIES: 'autofolio_opportunities_v3',
+  EMAIL_LOGS: 'autofolio_email_logs_v3',
+  SCOUT_LOGS: 'autofolio_scout_logs_v3',
+  LAST_SCOUTED: 'autofolio_last_scouted_v3'
 };
+
+function getTodayIsoDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function normalizeOpportunityStatus(items: OpportunityItem[]): OpportunityItem[] {
+  const today = getTodayIsoDate();
+  return items.map(item => ({
+    ...item,
+    status: item.deadline && item.deadline >= today ? 'active' : 'closed'
+  }));
+}
 
 export const StorageService = {
   getProfile(): UserProfile {
@@ -46,16 +58,27 @@ export const StorageService = {
   },
 
   getOpportunities(): OpportunityItem[] {
-    if (typeof window === 'undefined') return initialOpportunities;
+    if (typeof window === 'undefined') return normalizeOpportunityStatus(initialOpportunities);
     const data = localStorage.getItem(KEYS.OPPORTUNITIES);
-    return data ? JSON.parse(data) : initialOpportunities;
+    const list: OpportunityItem[] = data ? JSON.parse(data) : initialOpportunities;
+    return normalizeOpportunityStatus(list);
   },
   getActiveOpportunities(): OpportunityItem[] {
     return this.getOpportunities().filter(item => item.status === 'active');
   },
   saveOpportunities(opps: OpportunityItem[]): void {
     if (typeof window === 'undefined') return;
-    localStorage.setItem(KEYS.OPPORTUNITIES, JSON.stringify(opps));
+    localStorage.setItem(KEYS.OPPORTUNITIES, JSON.stringify(normalizeOpportunityStatus(opps)));
+  },
+  mergeScoutedOpportunities(incoming: OpportunityItem[]): OpportunityItem[] {
+    const existing = this.getOpportunities().filter(o => o.status === 'active');
+    const existingKeys = new Set(existing.map(o => o.title.trim().toLowerCase()));
+    const fresh = normalizeOpportunityStatus(incoming).filter(
+      item => item.status === 'active' && !existingKeys.has(item.title.trim().toLowerCase())
+    );
+    const merged = [...fresh, ...existing];
+    this.saveOpportunities(merged);
+    return merged;
   },
   toggleBookmark(id: string): OpportunityItem[] {
     const list = this.getOpportunities().map(item => {
@@ -100,8 +123,8 @@ export const StorageService = {
   },
 
   getLastScoutedTime(): string {
-    if (typeof window === 'undefined') return '2025-01-15 14:30';
-    return localStorage.getItem(KEYS.LAST_SCOUTED) || '2025-01-15 14:30';
+    if (typeof window === 'undefined') return '2026-12-04 14:20';
+    return localStorage.getItem(KEYS.LAST_SCOUTED) || '2026-12-04 14:20';
   },
   setLastScoutedTime(time: string): void {
     if (typeof window === 'undefined') return;
@@ -116,7 +139,7 @@ export const StorageService = {
 
     const avgMatch = opps.length > 0
       ? Math.round(opps.reduce((sum, item) => sum + item.matchScore, 0) / opps.length * 10) / 10
-      : 96.5;
+      : 95.0;
 
     return {
       projectCount: projects.length,

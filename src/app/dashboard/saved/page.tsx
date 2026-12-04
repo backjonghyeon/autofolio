@@ -28,7 +28,7 @@ export default function SavedPage() {
       <main className="p-6 max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <p className="text-xs sm:text-sm text-slate-500">
-            총 <span className="font-bold text-teal-600">{items.length}개</span>의 관심 채용 및 공모전이 북마크되어 있습니다.
+            총 <span className="font-bold text-[#005BAC]">{items.length}개</span>의 관심 공모전 및 기회가 북마크되어 있습니다.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function SavedPage() {
             <p className="text-slate-500 text-xs mt-1 mb-6">추천 피드에서 관심 있는 공모전이나 채용 공고를 북마크해보세요.</p>
             <Link
               href="/dashboard/recommendations"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#005BAC] text-white text-xs font-bold hover:bg-[#002F6C]"
             >
               <span>AI 추천 정보 둘러보기</span>
               <ArrowRight className="w-3.5 h-3.5" />

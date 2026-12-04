@@ -33,15 +33,15 @@ export default function Navbar({ menus }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-xs shadow-teal-500/20 group-hover:bg-teal-700 transition">
+            <div className="w-9 h-9 rounded-xl bg-[#005BAC] flex items-center justify-center text-white shadow-xs shadow-[#005BAC]/20 group-hover:bg-[#002F6C] transition">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-none">
-                백종현 <span className="text-teal-600 font-bold">AUTO FOLIO</span>
+              <span className="font-extrabold text-base sm:text-lg text-[#002F6C] tracking-tight leading-none">
+                백종현 <span className="text-[#005BAC] font-bold">AUTO FOLIO</span>
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold tracking-wider uppercase">
-                PNU Animation & AI Media
+              <span className="text-[10px] text-[#008E5B] font-bold tracking-wider uppercase">
+                PNU Animation &amp; AI Media
               </span>
             </div>
           </Link>
@@ -61,19 +61,19 @@ export default function Navbar({ menus }: Props) {
           <div className="hidden md:flex items-center gap-3">
             {session ? (
               <>
-                {session.role === 'admin' && (
+                {AuthService.isAdmin() && (
                   <Link
                     href="/admin"
-                    className="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50 transition flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-lg border border-slate-200 text-[#002F6C] text-xs font-bold hover:bg-[#F0F6FF] transition flex items-center gap-1.5"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#008E5B]" />
                     <span>관리자 CMS</span>
                   </Link>
                 )}
 
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 text-white text-xs sm:text-sm font-bold hover:bg-teal-700 shadow-xs shadow-teal-600/20 transition group"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#005BAC] text-white text-xs sm:text-sm font-bold hover:bg-[#002F6C] shadow-xs shadow-[#005BAC]/20 transition group"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>내 AI 대시보드</span>
@@ -83,9 +83,9 @@ export default function Navbar({ menus }: Props) {
             ) : (
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002F6C] text-white text-xs sm:text-sm font-bold hover:bg-[#005BAC] transition"
               >
-                <LogIn className="w-3.5 h-3.5 text-teal-400" />
+                <LogIn className="w-3.5 h-3.5 text-[#7DD3FC]" />
                 <span>로그인 / 대시보드 접속</span>
               </Link>
             )}
@@ -115,20 +115,20 @@ export default function Navbar({ menus }: Props) {
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
             {session ? (
               <>
-                {session.role === 'admin' && (
+                {AuthService.isAdmin() && (
                   <Link
                     href="/admin"
                     onClick={() => setMobileOpen(false)}
-                    className="w-full flex justify-center items-center gap-2 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs"
+                    className="w-full flex justify-center items-center gap-2 py-2.5 rounded-xl border border-slate-200 text-[#002F6C] font-bold text-xs"
                   >
-                    <ShieldCheck className="w-4 h-4" />
+                    <ShieldCheck className="w-4 h-4 text-[#008E5B]" />
                     <span>관리자 CMS 열기</span>
                   </Link>
                 )}
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm"
+                  className="w-full inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-[#005BAC] text-white font-bold text-xs shadow-sm"
                 >
                   <User className="w-4 h-4" />
                   <span>내 AI 대시보드 열기</span>
@@ -139,9 +139,9 @@ export default function Navbar({ menus }: Props) {
               <Link
                 href="/login"
                 onClick={() => setMobileOpen(false)}
-                className="w-full inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs shadow-sm"
+                className="w-full inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-[#002F6C] text-white font-bold text-xs shadow-sm"
               >
-                <LogIn className="w-4 h-4 text-teal-400" />
+                <LogIn className="w-4 h-4 text-[#7DD3FC]" />
                 <span>로그인 / 대시보드 접속</span>
               </Link>
             )}

@@ -6,12 +6,12 @@ import { SiteConfig, ThemeConfig } from '@/lib/adminTypes';
 import { CheckCircle, Save } from 'lucide-react';
 
 const COLOR_PRESETS = [
-  { name: 'Teal (기본 시그니처)', color: '#0d9488' },
-  { name: 'Indigo (신뢰와 깊이)', color: '#4f46e5' },
-  { name: 'Emerald (성장과 생기)', color: '#059669' },
+  { name: 'PNU Blue (부산대학교 시그니처)', color: '#005BAC' },
+  { name: 'PNU Navy (부산대학교 남색)', color: '#002F6C' },
+  { name: 'PNU Green (부산대학교 녹색)', color: '#008E5B' },
   { name: 'Sky Cyan (모던 테크)', color: '#0284c7' },
+  { name: 'Indigo (신뢰와 깊이)', color: '#4f46e5' },
   { name: 'Violet (크리에이티브)', color: '#7c3aed' },
-  { name: 'Rose Red (강렬한 감각)', color: '#e11d48' },
 ];
 
 export default function ThemeCustomizerPage() {

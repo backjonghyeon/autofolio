@@ -2,17 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  LayoutDashboard, 
-  Sparkles, 
-  Bookmark, 
-  UserCheck, 
-  Mail, 
-  Workflow, 
+import {
+  LayoutDashboard,
+  Sparkles,
+  Bookmark,
+  UserCheck,
+  Mail,
+  Workflow,
   ArrowLeft,
   ShieldCheck
 } from 'lucide-react';
 import { UserProfile } from '@/lib/types';
+import { AuthService } from '@/lib/auth';
 
 interface Props {
   profile: UserProfile;
@@ -20,6 +21,7 @@ interface Props {
 
 export default function DashboardSidebar({ profile }: Props) {
   const pathname = usePathname();
+  const isAdmin = AuthService.isAdmin();
 
   const links = [
     { href: '/dashboard', label: '대시보드 홈', icon: LayoutDashboard },
@@ -35,12 +37,12 @@ export default function DashboardSidebar({ profile }: Props) {
       <div>
         <div className="h-16 px-6 flex items-center justify-between border-b border-slate-200">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#005BAC] text-white flex items-center justify-center font-bold shadow-xs">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <div className="font-extrabold text-sm text-slate-900 tracking-tight">AUTO FOLIO</div>
-              <div className="text-[10px] text-teal-600 font-bold uppercase">Teal Mode v2.4</div>
+              <div className="font-extrabold text-sm text-[#002F6C] tracking-tight">AUTO FOLIO</div>
+              <div className="text-[10px] text-[#008E5B] font-bold uppercase">PNU Career Edition</div>
             </div>
           </Link>
         </div>
@@ -55,11 +57,11 @@ export default function DashboardSidebar({ profile }: Props) {
                 href={item.href}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition ${
                   active
-                    ? 'bg-teal-50 text-teal-700 border border-teal-200/80 shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-[#F0F6FF] text-[#005BAC] border border-[#BFD8F2] shadow-xs'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-[#002F6C]'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${active ? 'text-teal-600' : 'text-slate-400'}`} />
+                <Icon className={`w-4 h-4 ${active ? 'text-[#005BAC]' : 'text-slate-400'}`} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -68,27 +70,29 @@ export default function DashboardSidebar({ profile }: Props) {
       </div>
 
       <div className="p-4 border-t border-slate-200 space-y-2">
-        <div className="flex items-center gap-3 p-2 rounded-xl bg-slate-50 border border-slate-200">
-          <div className="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold text-xs">
+        <div className="flex items-center gap-3 p-2 rounded-xl bg-white border border-slate-200">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#005BAC] to-[#002F6C] text-white flex items-center justify-center font-bold text-xs">
             JH
           </div>
           <div className="truncate flex-1">
-            <div className="text-xs font-bold text-slate-800 truncate">{profile.name} 디렉터</div>
+            <div className="text-xs font-bold text-[#002F6C] truncate">{profile.name} 디렉터</div>
             <div className="text-[10px] text-slate-400 truncate">{profile.email}</div>
           </div>
         </div>
 
-        <Link
-          href="/admin"
-          className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
-        >
-          <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
-          <span>관리자 CMS 콘솔</span>
-        </Link>
+        {isAdmin && (
+          <Link
+            href="/admin"
+            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#002F6C] hover:bg-[#005BAC] text-white text-xs font-bold transition"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-[#34D399]" />
+            <span>관리자 CMS 콘솔</span>
+          </Link>
+        )}
 
         <Link
           href="/"
-          className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition"
+          className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-[#F4F8FD] hover:text-[#002F6C] transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>공개 포트폴리오로 복귀</span>
