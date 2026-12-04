@@ -16,10 +16,10 @@ export const initialSiteConfig: SiteConfig = {
   sections: {
     hero: {
       enabled: true,
-      badge: '부산대학교 애니메이션 전공 · 캐릭터 디자이너 & AI 비주얼 디렉터 백종현',
-      title: '작업물을 보여주는 포트폴리오에서,',
-      highlightText: '새로운 기회를 능동적으로 탐색하는',
-      subtitle: '부산대학교 애니메이션 전공 역량과 2D·AI 비주얼 제작 경험을 바탕으로, AI 에이전트가 캐릭터 공모전, 모션 그래픽 채용 및 프로젝트 기회를 24시간 능동적으로 탐색합니다.',
+      badge: '백종현 · 캐릭터 디자이너 & AI 비주얼 디렉터',
+      title: 'AUTO FOLIO',
+      highlightText: '포트폴리오가 스스로 기회를 찾아옵니다',
+      subtitle: '부산대학교 애니메이션 전공의 캐릭터 원화와 2D·AI 비주얼 작업물을 AI 에이전트가 공모전, 채용, 외주 프로젝트와 연결하는 커리어 플랫폼입니다.',
       ctaPrimaryText: '내 AI 대시보드 바로가기',
       ctaSecondaryText: '작업물 둘러보기',
       stats: [

@@ -39,6 +39,7 @@ export default function AboutSection({ profile }: { profile: UserProfile }) {
                   <div className="font-bold text-[#002F6C]">실무 및 창작 활동</div>
                   <div className="font-medium">오리지널 캐릭터 IP 기획 &amp; 2D 애니메이션·모션 제작</div>
                   <div className="text-slate-500 text-xs mt-0.5">생성형 AI 하이브리드 비주얼 아트 및 외주 프로젝트 진행</div>
+                  <div className="text-slate-500 text-xs mt-0.5">부산대학교 AI융합교육원 디자인 조교 활동</div>
                 </div>
               </div>
 
