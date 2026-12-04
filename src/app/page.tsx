@@ -11,18 +11,16 @@ import ContactSection from '@/components/public/ContactSection';
 import Footer from '@/components/public/Footer';
 import { StorageService } from '@/lib/storage';
 import { AdminStorage, initialSiteConfig } from '@/lib/adminStorage';
-import { UserProfile, ProjectItem } from '@/lib/types';
+import { UserProfile } from '@/lib/types';
 import { SiteConfig } from '@/lib/adminTypes';
-import { initialProfile, initialProjects } from '@/data/mockData';
+import { initialProfile } from '@/data/mockData';
 
 export default function PublicPage() {
   const [profile, setProfile] = useState<UserProfile>(initialProfile);
-  const [projects, setProjects] = useState<ProjectItem[]>(initialProjects);
   const [siteConfig, setSiteConfig] = useState<SiteConfig>(initialSiteConfig);
 
   useEffect(() => {
     setProfile(StorageService.getProfile());
-    setProjects(StorageService.getProjects());
     setSiteConfig(AdminStorage.getPublishedConfig());
   }, []);
 
@@ -36,14 +34,7 @@ export default function PublicPage() {
       <Navbar menus={siteConfig.menus} />
       {siteConfig.sections.hero.enabled && <Hero content={siteConfig.sections.hero} theme={siteConfig.theme} />}
       {siteConfig.sections.about.enabled && <AboutSection profile={profile} />}
-      {siteConfig.sections.projects.enabled && (
-        <ProjectsSection
-          projects={projects}
-          onAddProject={(p) => { StorageService.addProject(p); setProjects(StorageService.getProjects()); }}
-          onUpdateProject={(p) => { StorageService.updateProject(p); setProjects(StorageService.getProjects()); }}
-          onDeleteProject={(id) => { StorageService.deleteProject(id); setProjects(StorageService.getProjects()); }}
-        />
-      )}
+      {siteConfig.sections.projects.enabled && <ProjectsSection />}
       {siteConfig.sections.skills.enabled && <SkillsSection profile={profile} />}
       {siteConfig.sections.agent.enabled && <AgentSection />}
       {siteConfig.sections.contact.enabled && <ContactSection />}

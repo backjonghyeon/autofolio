@@ -48,8 +48,8 @@ export default function Hero({ content }: Props) {
 
   const siteName = content?.title || 'AUTO FOLIO';
   const badge = content?.badge || '백종현 · 캐릭터 디자이너 & AI 비주얼 디렉터';
-  const highlight = content?.highlightText || '포트폴리오가 스스로 기회를 찾아옵니다';
-  const subtitle = content?.subtitle || '부산대학교 애니메이션 전공의 캐릭터 원화와 2D·AI 비주얼 작업물을 AI 에이전트가 공모전, 채용, 외주 프로젝트와 연결하는 커리어 플랫폼입니다.';
+  const highlight = content?.highlightText || '포트폴리오 제작에서 그치지 않는, 새로운 기회를 찾아주는 자동화 시스템';
+  const subtitle = content?.subtitle || '(Automation + Portfolio의 합성어)';
 
   const statItems = [
     { label: '등록 창작 프로젝트', value: `${stats.projectCount}개`, color: 'text-white' },
