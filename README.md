@@ -14,4 +14,4 @@ npm run dev
 ```
 접속: `http://localhost:3000`
 ## 프로젝트 대표 이미지
-![AUTO FOLIO](autofolio-main.png)
+![AUTO FOLIO] (autofolio-main.png)
