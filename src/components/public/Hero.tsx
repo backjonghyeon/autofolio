@@ -49,7 +49,7 @@ export default function Hero({ content }: Props) {
   const siteName = content?.title || 'AUTO FOLIO';
   const badge = content?.badge || '백종현 · 캐릭터 디자이너 & AI 비주얼 디렉터';
   const highlight = content?.highlightText || '포트폴리오 제작에서 그치지 않는, 새로운 기회를 찾아주는 자동화 시스템';
-  const subtitle = content?.subtitle || '(Automation + Portfolio의 합성어)';
+  const subtitle = content?.subtitle || 'Automation + Portfolio 합성어';
 
   const statItems = [
     { label: '등록 창작 프로젝트', value: `${stats.projectCount}개`, color: 'text-white' },
@@ -88,8 +88,11 @@ export default function Hero({ content }: Props) {
             </div>
           </div>
 
-          <h1 className="mt-10 text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-none">
-            <span className="bg-gradient-to-r from-white via-white to-[#7DD3FC] bg-clip-text text-transparent">
+          <h1 className="mt-8 text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-none">
+            <span className="block mb-2 text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-[#7DD3FC]/80">
+              {subtitle}
+            </span>
+            <span className="block bg-gradient-to-r from-white via-white to-[#7DD3FC] bg-clip-text text-transparent">
               {siteName}
             </span>
           </h1>
@@ -98,23 +101,19 @@ export default function Hero({ content }: Props) {
             {highlight}
           </p>
 
-          <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-            {subtitle}
-          </p>
-
           <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Link
               href="/dashboard"
               className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white text-[#002F6C] font-bold text-sm sm:text-base shadow-lg shadow-black/20 hover:bg-[#E6F0FA] transition group"
             >
-              <span>내 AI 대시보드 바로가기</span>
+              <span>AI 대시보드 바로가기</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
-              href="#projects"
+              href="#agent"
               className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-white/25 bg-white/5 text-white font-bold text-sm sm:text-base hover:bg-white/10 transition"
             >
-              <span>작업물 둘러보기</span>
+              <span>AI 에이전트</span>
             </Link>
           </div>
         </div>

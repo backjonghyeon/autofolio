@@ -18,16 +18,20 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="py-20 bg-white border-t border-slate-200">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#005BAC]">Get in Touch</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#002F6C] mt-2">프로젝트 및 협업 문의</h2>
-          <p className="mt-2 text-slate-600 text-xs sm:text-sm">
-            캐릭터 디자인, 2D 애니메이션, 모션 그래픽 외주 및 협업 문의는 아래 폼 또는 이메일(bhjbjh1@pusan.ac.kr)로 언제든 편하게 연락주세요.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#005BAC]">Get in Touch</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#002F6C] mt-2">프로젝트 및 협업 문의</h2>
+            <p className="mt-4 text-slate-600 text-sm leading-relaxed">
+              캐릭터 디자인, 2D 애니메이션, 모션 그래픽 외주 및 협업 문의는 오른쪽 폼 또는 이메일로 편하게 연락주세요.
+            </p>
+            <a href="mailto:bhjbjh1@pusan.ac.kr" className="inline-block mt-6 text-sm font-bold text-[#005BAC] hover:underline">
+              bhjbjh1@pusan.ac.kr
+            </a>
+          </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xs">
+          <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xs">
           {submitted ? (
             <div className="text-center py-12">
               <CheckCircle2 className="w-12 h-12 text-[#008E5B] mx-auto mb-3" />
@@ -82,6 +86,7 @@ export default function ContactSection() {
               </button>
             </form>
           )}
+        </div>
         </div>
       </div>
     </section>

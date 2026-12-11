@@ -34,10 +34,10 @@ export default function PublicPage() {
       <Navbar menus={siteConfig.menus} />
       {siteConfig.sections.hero.enabled && <Hero content={siteConfig.sections.hero} theme={siteConfig.theme} />}
       {siteConfig.sections.about.enabled && <AboutSection profile={profile} />}
-      {siteConfig.sections.projects.enabled && <ProjectsSection />}
       {siteConfig.sections.skills.enabled && <SkillsSection profile={profile} />}
       {siteConfig.sections.agent.enabled && <AgentSection />}
       {siteConfig.sections.contact.enabled && <ContactSection />}
+      {siteConfig.sections.projects.enabled && <ProjectsSection />}
       <Footer />
     </main>
   );
